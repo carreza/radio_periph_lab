@@ -128,6 +128,7 @@ architecture arch_imp of full_radio_v1_0_S00_AXI is
     signal fir_1_out           : std_logic_vector (47 downto 0) := (others => '0');
     
     signal control_areset         : std_logic := '1';
+    signal control_valid          : std_logic := '0';
     signal fake_ADC_tvalid        : std_logic := '0';
     signal tuner_tvalid           : std_logic := '0';
     signal fake_ADC_slicer_tvalid : std_logic := '0';
@@ -463,7 +464,8 @@ begin
 
 
     control_areset <= not slv_reg2(0);
-
+    control_valid  <= slv_reg2(1);
+    
     fake_ADC_DDS : dds_compiler_0
         PORT MAP (
             aclk => s_axi_aclk,
@@ -518,9 +520,8 @@ begin
             m_axis_data_tvalid => fir_1_tvalid,
             m_axis_data_tdata => fir_1_out
         );
-        
-    -- removing the axis subset converter    
-    m_axis_tvalid <= fir_1_tvalid;
+         
+    m_axis_tvalid <= fir_1_tvalid and control_valid;
     m_axis_tdata  <= fir_1_out (38 downto 24) & '0' & fir_1_out (14 downto 0) & '0';
         
     timer : process (s_axi_aclk)
