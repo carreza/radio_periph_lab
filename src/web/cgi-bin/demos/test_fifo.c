@@ -46,7 +46,7 @@ int main()
 	volatile unsigned int *my_fifo = get_a_pointer(FIFO_PERIPH_ADDRESS);
 	
     printf("\r\n\r\n\r\nLab 11 Milestone 2, Chris Arreza - Radio + Custom FIFO Peripheral\n\r");
-    *(my_periph+RADIO_TUNER_CONTROL_REG_OFFSET) = 0; // make sure radio isn't in reset
+    *(my_periph+RADIO_TUNER_CONTROL_REG_OFFSET) = 2; // make sure radio isn't in reset & set FIFO enable
     printf("Tuning Radio to 30MHz\n\r");
     radioTuner_tuneRadio(my_periph,30e6);
 	printf("Setting ADC to 30001000Hz\n\r");

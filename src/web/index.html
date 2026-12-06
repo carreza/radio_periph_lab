@@ -1,0 +1,39 @@
+<HTML>
+    <TITLE>Zybo Z7 Radio
+    </TITLE>
+    <BODY BGCOLOR="lightblue">
+    <H1>Zybo Z7 Radio Page</H1>
+    <H2>Initialize PL/Radio</H2>
+    <form action = "./cgi-bin/init/setup_all.sh" method = "get">
+        UDP IP: <input type = "string" name = "udp_ip" value = "192.168.1.157">
+        <input type = "submit" value = "Initialize PL/Radio">
+        </form>
+    <br>The above link will initialize the PL with your bitfile, configure the codec, and start the UDP streamer.
+
+    <p>
+    <H2>Radio Tuning</H2>
+    <form action = "/cgi-bin/tune/configure_radio.py" method = "post">
+        Fake ADC Frequency (Hz): <input type = "number" name = "adc_freq_hz"><br />
+        Radio Tune Center Frequency (Hz): <input type = "number" name = "tune_freq_hz" /> 
+        <input type="checkbox" id="streaming" name="streaming" value="streaming">
+        <label for="streaming"> Enable UDP Streaming</label><br> 
+        <input type = "submit" value = "Submit" />
+        </form>
+        
+    <H2>Milestones / Demonstrations</H2>
+    <a href="./cgi-bin/demos/test_radio">Run Lab 10 test_radio</a><br>
+	This was modified to stream UDP.<br><br>
+    
+    Milestone 1: UDP Packet Sending<br>
+    Both this program and the streamer try to send UDP packets to the port, so before running this, I stop the streamer process. To resume testing, click "Initialize PL/Radio" after running this milestone.<br>
+    <form action = "/cgi-bin/demos/udpsender.py" method = "post">
+        UDP IP: <input type = "string" name = "udp_ip"><br />
+        Number of Packets: <input type = "number" name = "num_packets" /> 
+        <input type = "submit" value = "Submit" />
+        </form>
+
+    <a href="./cgi-bin/demos/test_fifo_wrap.sh">Run Milestone 2: Radio + Custom FIFO Peripheral</a><br>
+    Both this program and the streamer try to read from the FIFO, so before running this, I stop the streamer process. To resume testing, click "Initialize PL/Radio" after running this milestone.
+    </BODY>
+    </HTML>
+    
